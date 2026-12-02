@@ -21,10 +21,27 @@ exp1_boolean_min.vcd	VCD waveform dump generated during simulation
 
 ## Verilog Program
 
+module fun ( input wire A, input wire B, output wire F ); assign F = (~A) | B ; // F = A' + B endmodule
 
 
 ## TestBench Program
+```
+initial begin
+    // ---- VCD dump setup ----
+    $dumpfile("fun.vcd");   // name of the VCD file to be generated
+    $dumpvars(0, tb);   // dump all signals in this testbench hierarchy
 
+    // ---- Apply all 4 input combinations ----
+    $monitor("Time=%0t A=%b B=%b | F=%b", $time, A, B, F);
+
+    A = 0; B = 0; #10;
+    A = 0; B = 1; #10;
+    A = 1; B = 0; #10;
+    A = 1; B = 1; #10;
+
+    #10 $finish;
+end
+```
 
 
 
@@ -37,31 +54,17 @@ exp1_boolean_min.vcd	VCD waveform dump generated during simulation
 <img width="795" height="311" alt="image" src="https://github.com/user-attachments/assets/dd4ba5b9-016b-4ae5-a693-f309c60c4c0e" />
 
 ## Simulation Procedure
-STEP 1 – Open Terminal
-Open a terminal in the experiment folder.
-bash
+STEP 1 –  Open Terminal Open a terminal in the experiment folder. bash
 
-STEP 2 – Load Synopsys Environment
-source /synopsys/start.sh
+STEP 2 – Load Synopsys Environment source /synopsys/start.sh
 
-STEP 3 – Compile Using VCS
-vcs exp1_boolean_min.v exp1_boolean_min_tb.v -full64
- 
-If compilation is successful, VCS generates the simulation executable:
-simv
+STEP 3 – Compile Using VCS vcs exp1_boolean_min.v exp1_boolean_min_tb.v -full64
 
-STEP 4 – Run Simulation
-./simv
-The terminal displays the input combinations and corresponding output F.
-A VCD waveform file is also generated:
-exp1_boolean_min.vcd
+If compilation is successful, VCS generates the simulation executable: simv
 
-STEP 5 – Open DVE
-dve -full64
-Other option
-dve -full64 &
-A DVE environment will open.
+STEP 4 – Run Simulation ./simv The terminal displays the input combinations and corresponding output F. A VCD waveform file is also generated: exp1_boolean_min.vcd
 
+STEP 5 – Open DVE dve -full64 Other option dve -full64 & A DVE environment will open.
 ## DVE Waveform Verification
 In DVE:
 1.	Open the testbench hierarchy.
@@ -85,6 +88,7 @@ and successfully implemented using Verilog HDL.
 
 ## OUTPUT
 
+<img width="657" height="357" alt="image" src="https://github.com/user-attachments/assets/0bb203aa-de67-4687-b56c-37cff434558a" />
 
 
 The design was compiled and simulated using Synopsys VCS, and the functionality was verified using DVE waveform analysis.
