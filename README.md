@@ -91,6 +91,7 @@ and successfully implemented using Verilog HDL.
 <img width="657" height="357" alt="image" src="https://github.com/user-attachments/assets/0bb203aa-de67-4687-b56c-37cff434558a" />
 
 
-Result
+##Result
+
 Thus, the Boolean function was minimized, implemented using Verilog HDL, successfully simulated using Synopsys VCS, and verified using Synopsys DVE.
 
